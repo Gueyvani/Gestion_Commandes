@@ -1,0 +1,145 @@
+# ==========================================================
+# CONFIGURATION DU SERVEUR SPRING BOOT
+# ==========================================================
+server:
+  # Port sur lequel l'application sera accessible
+  port: 8080
+
+
+# ==========================================================
+# CONFIGURATION GÉNÉRALE DE L'APPLICATION
+# ==========================================================
+spring:
+
+  application:
+    # Nom de l'application
+    name: GestionCommande
+
+
+  # ========================================================
+  # CONFIGURATION DE LA BASE DE DONNÉES MYSQL
+  # ========================================================
+  datasource:
+
+    # URL de connexion à MySQL
+    # createDatabaseIfNotExist=true :
+    # crée automatiquement la base si elle n'existe pas
+    url: jdbc:mysql://localhost:3306/gestion_commandes?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+
+    # Nom d'utilisateur MySQL
+    username: root
+
+    # Mot de passe MySQL
+    password: root
+
+    # Driver JDBC MySQL
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+  # ========================================================
+  # CONFIGURATION JPA / HIBERNATE
+  # ========================================================
+  jpa:
+
+    hibernate:
+
+      # update :
+      # Hibernate met à jour automatiquement les tables
+      # create : recrée les tables à chaque démarrage
+      # create-drop : supprime les tables à l'arrêt
+      # validate : vérifie uniquement la structure
+      ddl-auto: update
+
+    # Affiche les requêtes SQL dans la console
+    show-sql: true
+
+    properties:
+      hibernate:
+
+        # Mise en forme des requêtes SQL
+        format_sql: true
+
+
+  # ========================================================
+  # CONFIGURATION JACKSON (JSON)
+  # ========================================================
+  jackson:
+    serialization:
+
+      # Évite certaines erreurs lors de la sérialisation
+      # des objets Hibernate Lazy
+      fail-on-empty-beans: false
+
+
+  # ========================================================
+  # CONFIGURATION MVC
+  # ========================================================
+  mvc:
+    pathmatch:
+
+      # Compatibilité Swagger / Spring Boot
+      matching-strategy: ant_path_matcher
+
+
+# ==========================================================
+# CONFIGURATION JWT
+# ==========================================================
+jwt:
+
+  # Clé secrète utilisée pour signer les tokens JWT
+  secret: c2VjcmV0S2V5Rm9yU3ByaW5nQm9vdEp3dFNlY3JldEtleTEyMzQ1Njc4OTA=
+
+  # Durée de validité du token
+  # 86400000 ms = 24 heures
+  expiration: 86400000
+
+
+# ==========================================================
+# CONFIGURATION DES LOGS
+# ==========================================================
+logging:
+
+  level:
+
+    org:
+      springframework:
+
+        # DEBUG permet d'afficher toutes les informations
+        # liées à Spring Security
+        security: DEBUG
+
+
+# ==========================================================
+# CONFIGURATION SWAGGER / OPENAPI
+# ==========================================================
+springdoc:
+
+  api-docs:
+
+    # Endpoint de la documentation OpenAPI
+    path: /api-docs
+
+  swagger-ui:
+
+    # URL d'accès à Swagger
+    path: /swagger-ui.html
+
+
+# ==========================================================
+# SPRING ACTUATOR
+# ==========================================================
+management:
+
+  endpoints:
+
+    web:
+
+      exposure:
+
+        # Expose tous les endpoints Actuator
+        # Exemple :
+        # /actuator/health
+        # /actuator/info
+        # /actuator/metrics
+        include: "*"
+
